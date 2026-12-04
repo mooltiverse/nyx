@@ -95,6 +95,8 @@ jobs:
     - docusaurus-publish
     if: needs.initialize.outputs.release == 'true'
     uses: mooltiverse/nyx/.github/workflows/release.yml@main
+    permissions:
+      contents: write
     with:
       verbosity: info
       install-jdk: true
@@ -441,6 +443,13 @@ jobs:
     - docusaurus-build
     if: needs.initialize.outputs.docusaurusChanged == 'true' || needs.initialize.outputs.release == 'true'
     uses: mooltiverse/nyx/.github/workflows/docusaurus-publish.yml@main
+    permissions:
+      # Grant GITHUB_TOKEN the permissions required to make a Pages deployment.
+      # Here we need to grant the extra permissions 'pages' and 'id-token' in addition to the
+      # standard ones.
+      contents: read    # to fetch the Git repository contents
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
     with:
       verbosity: info
       install-jdk: true
