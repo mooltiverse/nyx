@@ -258,6 +258,16 @@ export default {
     metadata: [
       {name: 'keywords', content: 'nyx, mooltiverse, semantic version, semver, semantic release, release automation, release tool, conventional commits'},
     ],
+    // Configuration for the light/dark color mode.
+    // For more see:
+    // - https://docusaurus.io/docs/api/themes/configuration#color-mode---dark-mode
+    colorMode: {
+      // Use the dark theme by default
+      defaultMode: 'dark',
+      disableSwitch: false,
+      // If true, the user's system preference will be used instead of the defaultMode.
+      respectPrefersColorScheme: true,
+    },
     // Configuration for the announcement bar.
     // Uncomment this block and edit its attributes in case you need
     // to display an announcement on your site.
