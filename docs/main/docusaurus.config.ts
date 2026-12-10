@@ -12,6 +12,11 @@ export default {
   organizationName: 'mooltiverse',
   projectName: 'nyx',
 
+  // Keep search engines away when authentication is enabled (see 'customFields'
+  // below), because the generated HTML files include the page contents, which are
+  // needed to build the local search index. This also disables the site map.
+  noIndex: !!process.env.GOOGLE_CLIENT_ID,
+
   // The directories whose contents are copied as they are to the root of the
   // site. These assets can be imported by the build scripts and published
   // under their own names, without the content hash Docusaurus adds to the
@@ -102,6 +107,24 @@ export default {
       onBrokenMarkdownLinks: 'throw',
       onBrokenMarkdownImages: 'throw',
     },
+  },
+
+  // Non Docusaurus fields
+  customFields: {
+    // When the GOOGLE_CLIENT_ID environment variable is set authentication
+    // will be enabled using Google SSO.
+    googleClientId: process.env.GOOGLE_CLIENT_ID,
+    // Paths to exclude from authentication. You can use regular expressions.
+    // Note that excluding these paths from authentication gives public access
+    // to these resources, so use with extreme care.
+    authExcludedPaths: [
+      // Exclude lunr-search indexes from authentication otherwise the search
+      // plugin won't work because it needs to load the search index locally
+      // and it doesn't support authentication.
+      // This is sub-optimal, but for now the information contained in the
+      // lunr-search index is not considered critical.
+      '/lunr-index(.*?).json'
+    ],
   },
 
   // This is the configuration for themes.
