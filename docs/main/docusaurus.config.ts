@@ -56,30 +56,36 @@ export default {
     locales: ['en'],
   },
 
-  // Configure the site to use custom fonts (Noto: https://fonts.google.com/noto).
+  // Configure the site to use custom fonts (Noto: https://fonts.google.com/noto)
+  // unless they are installed locally.
+  // Installing the fonts locally is safer (also for GDPR purposes) and can be done
+  // by running 'npm i @fontsource/noto-sans' (the font name changes according to the
+  // font you want to install). You can check out if if the fonts are locally installed
+  // in the package.json.
   headTags: [
-    {
+    // Here we comment out the following blocks because we actually install the font locally.
+    /*{
       tagName: 'link',
       attributes: {
         rel: 'preconnect',
         href: 'https://fonts.googleapis.com',
       },
-    },
-    {
+    },*/
+    /*{
       tagName: 'link',
       attributes: {
         rel: 'preconnect',
         href: 'https://fonts.gstatic.com',
         crossorigin: 'anonymous',
       },
-    },
-    { // Install the Noto font (https://fonts.google.com/noto)
+    },*/
+    /*{ // Install the Noto font (https://fonts.google.com/noto)
       tagName: 'link',
       attributes: {
         rel: 'stylesheet',
         href: 'https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap',
       },
-    },
+    },*/
   ],
 
   // Markdown configuration.
@@ -142,7 +148,7 @@ export default {
         // - 'material-theme.css' contains the actual style variables. This
         //   file is generated and published by the Brand Kit project.
         //   For the latest version and artifacts please check out
-        //   https://github.com/mooltiverse/brand-kit
+        //   https://github.com/coheerence/brand-kit
         // - the default stylesheet ('custom.css') has been replaced by
         //   a simpler version, only used to override values for the local
         //   site, even those configured in other CSS files (becauuse it's
@@ -154,8 +160,15 @@ export default {
         // 'infima-material-theme.css', but we load it here too, so it's
         // better documented and its variables are globally accessible also
         // without the proxy.
+        //
+        // The Noto Sans font is self-hosted from the @fontsource/noto-sans package
+        // instead of Google Fonts, so that visitors' browsers don't contact Google (GDPR).
+        // Only the weights used by the site (400 and 700) are loaded.
+        //
         // See the comments inside the stylesheets for more.
         customCss: [
+          require.resolve('@fontsource/noto-sans/400.css'),
+          require.resolve('@fontsource/noto-sans/700.css'),
           './src/css/infima-material-theme.css',
           './src/css/material-theme.css',
           './src/css/custom.css'
