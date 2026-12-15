@@ -1,7 +1,15 @@
 {
-  // This file is not used in compilation. It is here just for a nice editor experience.
+  // This file is not used to build the site. It is here for the editors and for 'npm run typecheck'.
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
-    "baseUrl": "."
-  }
+    // TypeScript 7 doesn't support 'baseUrl', which is still in the configuration from Docusaurus: 'null' removes it.
+    // Without it paths are relative to the file they're in, so they must be defined here.
+    "baseUrl": null,
+    "paths": {
+      "@site/*": ["./*"]
+    },
+    // TypeScript doesn't load the types of the installed packages by default anymore
+    "types": ["node", "@docusaurus/module-type-aliases", "@docusaurus/theme-classic"]
+  },
+  "exclude": [".docusaurus", "build", "node_modules"]
 }

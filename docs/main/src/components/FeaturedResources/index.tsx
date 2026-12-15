@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
@@ -7,7 +8,8 @@ import styles from './styles.module.css';
 export interface LinkProps {
     title: string;
     url: string;
-    image: {
+    /** The icon of the resource is used when missing */
+    image?: {
       src: string;
       width: number;
       height: number;
@@ -37,7 +39,6 @@ function Resource({name, environment, url, description, image, links}: ResourceI
             <Link className={clsx(styles.resourceMeta)} to={url}>
               <Icon 
                 icon={image.src}
-                alt={name}
                 width={Math.floor(image.width)}
                 height={Math.floor(image.height)}
                 color={image.color}
@@ -62,7 +63,6 @@ function Resource({name, environment, url, description, image, links}: ResourceI
                 <Link className={clsx(styles.link)} to={link.url}>
                   <Icon 
                     icon={link.image && link.image.src || image.src}
-                    alt={name}
                     width={Math.floor(link.image && link.image.width || image.width)}
                     height={Math.floor(link.image && link.image.height || image.height)}
                     color={link.image && link.image.color || image.color}
@@ -78,7 +78,7 @@ function Resource({name, environment, url, description, image, links}: ResourceI
     );
   }
 
-export default function FeaturedResources({ resources }) {
+export default function FeaturedResources({ resources }: { resources: ResourceItem[] }) {
     const resourceColumns: ResourceItem[][] = [[], [], []];
     resources.forEach((resource, i) =>
         resourceColumns[i % 3]!.push(resource),

@@ -1,3 +1,4 @@
+import type { JSX } from 'react';
 import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import { Icon } from "@iconify/react";
@@ -10,6 +11,7 @@ export type FeatureItem = {
     width: number;
     height: number;
     color: string;
+    link?: string;
   };
   description: JSX.Element;
 };
@@ -18,10 +20,9 @@ function Feature({title, image, description}: FeatureItem) {
   return (
     <div className={clsx('col')}>
       <div className="text--center">
-        <a href={image.link && image.link || null} target="_blank">
+        <a href={image.link || undefined} target="_blank">
           <Icon 
               icon={image.src}
-              alt={title}
               width={Math.floor(image.width)}
               height={Math.floor(image.height)}
               color={image.color}
@@ -37,7 +38,7 @@ function Feature({title, image, description}: FeatureItem) {
   );
 }
 
-export default function HomepageFeatures({ features }): JSX.Element {
+export default function HomepageFeatures({ features }: { features: FeatureItem[] }): JSX.Element {
   const firstRow = features.slice(0, 3);
   const secondRow = features.slice(3, 6);
   const thirdRow = features.slice(6);
