@@ -263,13 +263,27 @@ export default {
     // This is the meta image URL for the site, relative to the site's "static" directory.
     // If the 'baseUrl' global attribute is other than '/', this path must also include
     // the 'baseUrl' as prefix. See https://docusaurus.io/docs/static-assets for more.
-    image: '/img/mooltiverse-icon-color-64x64.png',
+    //
+    // This is the social card: the image shown in link previews by social networks and
+    // messaging apps, never within the site. Docusaurus publishes it in the 'og:image' and
+    // 'twitter:image' <meta> tags of all pages, unless a page sets its own 'image'.
+    // The social card:
+    // - is a 1200x630 PNG (SVG is generally not supported). Its size and alternative text are
+    //   declared in the 'metadata' section below and must be kept aligned
+    // - has its own background, regardless of the light/dark mode of the site
+    // - keeps the logo within the central 630x630 pixels, as some apps crop it to a square
+    // - is produced by the 'brand-kit' project, so any change must be made there
+    // Apps cache link previews, so changes may take time to show up. Test the published card
+    // on https://www.opengraph.xyz/.
+    image: '/img/mooltiverse-social-card.png',
     // This is the metadata section also used for the Search Engine Optimization (SEO).
     // What goes here translates to <meta> tags
     // For more see:
     // - https://docusaurus.io/docs/seo
     metadata: [
-      {name: 'keywords', content: 'nyx, mooltiverse, semantic version, semver, semantic release, release automation, release tool, conventional commits'},
+      {property: 'og:image:width',  content: '1200'},
+      {property: 'og:image:height', content: '630'},
+      {property: 'og:image:alt',    content: 'Mooltiverse logo'},
     ],
     // Configuration for the light/dark color mode.
     // For more see:
