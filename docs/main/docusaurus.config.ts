@@ -9,6 +9,12 @@ export default {
   favicon: 'img/mooltiverse-icon-color-64x64.png',
   url: 'https://mooltiverse.github.io/',
   baseUrl: '/nyx/',
+
+  // Publish all the URLs with the trailing slash, as the hosting service does,
+  // otherwise the canonical URLs and those in the site map are redirected.
+  // See https://docusaurus.io/docs/api/docusaurus-config#trailingSlash
+  trailingSlash: true,
+
   organizationName: 'mooltiverse',
   projectName: 'nyx',
 
@@ -246,6 +252,8 @@ export default {
         // Configuration for the 'plugin-sitemap' plugin.
         // For more on the configuration of this plugin see:
         // - https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-sitemap
+        // Leave out the tag pages, which are just lists of links to other pages.
+        ignorePatterns: ['**/tags/**'],
       }
     ],
   ],
